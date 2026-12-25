@@ -1,0 +1,6 @@
+{
+  "name": "CloudVault",
+  "description": "Universal Cloud Storage Manager for Windows — interactive Phase 1 frontend prototype with demo data, virtual drive controls, file browser, transfer queue, analytics, and cache management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

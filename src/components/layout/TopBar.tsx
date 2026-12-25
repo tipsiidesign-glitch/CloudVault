@@ -78,7 +78,7 @@ export const TopBar: React.FC = () => {
           icon={<RefreshCw className="w-3.5 h-3.5" />}
           onClick={() => refreshDemoSync()}
         >
-          Refresh
+          Refresh (demo)
         </Button>
       </div>
     </header>

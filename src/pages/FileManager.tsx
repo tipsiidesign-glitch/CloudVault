@@ -374,7 +374,7 @@ export const FileManager: React.FC = () => {
             : `Delete ${pendingDeleteIds.length} demo items?`
         }
         description="Selected items (and any nested files inside deleted folders) will be removed from the local Phase 1 demo state. No real cloud files are affected."
-        confirmLabel="Delete"
+        confirmLabel="Delete (demo)"
         destructive
       />
     </div>

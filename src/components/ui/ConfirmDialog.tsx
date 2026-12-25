@@ -5,7 +5,7 @@ import { Button } from './Button';
 interface ConfirmDialogProps {
   open: boolean;
   onClose: () => void;
-  onConfirm: () => void;
+  onConfirm: () => void | Promise<void>;
   title: string;
   description: string;
   confirmLabel?: string;
@@ -40,7 +40,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             variant={destructive ? 'danger' : 'primary'}
             size="sm"
             onClick={() => {
-              onConfirm();
+              Promise.resolve(onConfirm()).catch((err: unknown) => {
+                console.error('ConfirmDialog action failed:', err);
+              });
               onClose();
             }}
           >

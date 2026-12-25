@@ -63,7 +63,7 @@ export const CacheManager: React.FC = () => {
         title="Clear local read and metadata cache?"
         description={`This demo action will reclaim approximately ${formatBytes(safeClearableBytes)} from read and metadata caches.`}
         warningText={`Pending uploads (${formatBytes(cacheState.pendingUploadBytes)} across ${cacheState.pendingUploadCount} items) will NOT be deleted.`}
-        confirmLabel="Clear safe cache"
+        confirmLabel="Clear safe cache (demo)"
         destructive
       />
     </div>

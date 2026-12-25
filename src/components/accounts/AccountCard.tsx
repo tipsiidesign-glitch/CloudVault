@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link2, Unlink } from 'lucide-react';
+import { Clock, Link2, Unlink } from 'lucide-react';
 import type { CloudAccount } from '../../types';
 import {
   formatGbExact,
@@ -87,7 +87,18 @@ export const AccountCard: React.FC<AccountCardProps> = ({
             icon={<Unlink className="w-3.5 h-3.5" />}
             onClick={() => onDisconnect(account)}
           >
-            Disconnect
+            Disconnect (demo)
+          </Button>
+        ) : account.status === 'pending_setup' ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled
+            title="OAuth 2.0 integration is scheduled for Phase 2 (Tauri + Rust backend)."
+            icon={<Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />}
+            className="text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/8 disabled:opacity-90"
+          >
+            Integration Pending
           </Button>
         ) : (
           <Button
@@ -96,7 +107,7 @@ export const AccountCard: React.FC<AccountCardProps> = ({
             icon={<Link2 className="w-3.5 h-3.5" />}
             onClick={() => onConnect(account)}
           >
-            Connect
+            Connect (demo)
           </Button>
         )}
       </div>

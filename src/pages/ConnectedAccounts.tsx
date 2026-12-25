@@ -8,13 +8,21 @@ import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { Button } from '../components/ui/Button';
 
 export const ConnectedAccounts: React.FC = () => {
-  const { accounts, disconnectAccount, reconnectDemoAccount } = useApp();
+  const { accounts, disconnectAccount, reconnectDemoAccount, pushToast } = useApp();
   const [noticeProvider, setNoticeProvider] = useState<ProviderId | null>(null);
   const [confirmDisconnect, setConfirmDisconnect] = useState<CloudAccount | null>(null);
 
   const handleConnect = async (account: CloudAccount) => {
-    await reconnectDemoAccount(account.id);
-    setNoticeProvider(account.provider);
+    try {
+      await reconnectDemoAccount(account.id);
+      setNoticeProvider(account.provider);
+    } catch {
+      pushToast(
+        'Could not update demo account',
+        'An unexpected error occurred while updating local account state.',
+        'error'
+      );
+    }
   };
 
   return (
@@ -35,7 +43,7 @@ export const ConnectedAccounts: React.FC = () => {
           icon={<Plus className="w-3.5 h-3.5" />}
           onClick={() => setNoticeProvider('google_drive')}
         >
-          Link provider
+          Link provider (demo)
         </Button>
       </div>
 
@@ -65,14 +73,14 @@ export const ConnectedAccounts: React.FC = () => {
       <ConfirmDialog
         open={Boolean(confirmDisconnect)}
         onClose={() => setConfirmDisconnect(null)}
-        onConfirm={() => {
+        onConfirm={async () => {
           if (confirmDisconnect) {
-            void disconnectAccount(confirmDisconnect.id);
+            await disconnectAccount(confirmDisconnect.id);
           }
         }}
         title={confirmDisconnect ? `Disconnect ${confirmDisconnect.displayName}?` : 'Disconnect account?'}
         description="This updates local demo state only and sets any associated virtual drives to unmounted."
-        confirmLabel="Disconnect"
+        confirmLabel="Disconnect (demo)"
         destructive
       />
     </div>

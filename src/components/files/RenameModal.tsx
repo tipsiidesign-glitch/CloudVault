@@ -50,7 +50,7 @@ export const RenameModal: React.FC<RenameModalProps> = ({ item, onClose, onRenam
             Cancel
           </Button>
           <Button variant="primary" size="sm" onClick={handleSubmit}>
-            Save name
+            Save name (demo)
           </Button>
         </>
       }

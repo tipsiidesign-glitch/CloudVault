@@ -49,7 +49,7 @@ export const FileInspectorModal: React.FC<FileInspectorModalProps> = ({
               onDelete(item);
             }}
           >
-            Delete
+            Delete (demo)
           </Button>
           <div className="flex items-center gap-2">
             <Button

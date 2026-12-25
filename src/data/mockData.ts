@@ -11,7 +11,7 @@ import type {
 } from '../types';
 import { GB, MB } from '../utils/formatters';
 
-export const APP_VERSION = '0.1.0-phase1';
+export const APP_VERSION = '0.1.2-phase1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',

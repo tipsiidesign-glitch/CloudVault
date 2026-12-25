@@ -56,7 +56,7 @@ export const CreateFolderModal: React.FC<CreateFolderModalProps> = ({
             Cancel
           </Button>
           <Button variant="primary" size="sm" onClick={handleSubmit}>
-            Create folder
+            Create folder (demo)
           </Button>
         </>
       }

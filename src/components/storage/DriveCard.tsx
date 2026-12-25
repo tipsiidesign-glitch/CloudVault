@@ -133,7 +133,7 @@ export const DriveCard: React.FC<DriveCardProps> = ({
               icon={<Power className="w-3.5 h-3.5" />}
               onClick={() => onUnmount(drive.id)}
             >
-              Unmount
+              Unmount (demo)
             </Button>
           ) : (
             <Button
@@ -143,7 +143,7 @@ export const DriveCard: React.FC<DriveCardProps> = ({
               icon={<Power className="w-3.5 h-3.5" />}
               onClick={() => onMount(drive.id)}
             >
-              Mount
+              Mount (demo)
             </Button>
           )}
         </div>

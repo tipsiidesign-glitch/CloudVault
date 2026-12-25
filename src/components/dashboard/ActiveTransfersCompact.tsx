@@ -84,7 +84,7 @@ export const ActiveTransfersCompact: React.FC<ActiveTransfersCompactProps> = ({
                   </span>
                   <span>
                     {item.status === 'paused'
-                      ? 'Paused'
+                      ? 'Paused (demo)'
                       : `${formatSpeed(item.speedBytesPerSec)} · ${formatEta(item.etaSeconds)}`}
                   </span>
                 </div>

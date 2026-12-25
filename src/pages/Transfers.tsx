@@ -81,7 +81,7 @@ export const Transfers: React.FC = () => {
           icon={<Trash2 className="w-3.5 h-3.5" />}
           onClick={clearCompletedTransfers}
         >
-          Clear completed
+          Clear completed (demo)
         </Button>
       </div>
 

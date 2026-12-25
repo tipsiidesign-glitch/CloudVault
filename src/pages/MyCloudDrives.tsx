@@ -25,7 +25,7 @@ export const MyCloudDrives: React.FC = () => {
             My Cloud Drives
           </h1>
           <p className="text-sm text-[var(--cv-text-muted)] tabular-nums">
-            {mountedCount} mounted · {drives.length - mountedCount} unmounted · Demo state only
+            {mountedCount} mounted (DEMO) · {drives.length - mountedCount} unmounted · Simulated state only
           </p>
         </div>
       </div>

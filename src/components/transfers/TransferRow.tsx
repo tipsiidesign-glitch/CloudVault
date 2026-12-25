@@ -44,12 +44,12 @@ export const TransferRow: React.FC<TransferRowProps> = ({
         ? 'Uploading (demo)'
         : 'Downloading (demo)'
       : item.status === 'paused'
-        ? 'Paused'
+        ? 'Paused (demo)'
         : item.status === 'completed'
-          ? 'Completed'
+          ? 'Completed (demo)'
           : item.status === 'failed'
-            ? 'Failed'
-            : 'Cancelled';
+            ? 'Failed (demo)'
+            : 'Cancelled (demo)';
 
   const barColor =
     item.status === 'failed'

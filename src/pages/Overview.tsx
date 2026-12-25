@@ -35,8 +35,8 @@ export const Overview: React.FC = () => {
             Welcome back
           </h1>
           <p className="text-sm text-[var(--cv-text-muted)] tabular-nums">
-            {mountedCount} of {drives.length} virtual drives mounted · {activeTransfers} active{' '}
-            {activeTransfers === 1 ? 'transfer' : 'transfers'} · Demo data loaded locally
+            {mountedCount} of {drives.length} virtual drives mounted (DEMO) · {activeTransfers} active{' '}
+            {activeTransfers === 1 ? 'transfer' : 'transfers'} (demo) · Local demo data
           </p>
         </div>
 

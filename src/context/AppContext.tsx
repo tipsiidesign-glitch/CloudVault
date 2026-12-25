@@ -116,9 +116,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [files, setFiles] = useState<CloudFileItem[]>(INITIAL_FILES);
   const [transfers, setTransfers] = useState<TransferItem[]>(INITIAL_TRANSFERS);
   const [activity, setActivity] = useState<ActivityEvent[]>(INITIAL_ACTIVITY);
+  const sanitizedCacheDir = /\\Users\\/i.test(settings.cacheDirectory)
+    ? DEFAULT_SETTINGS.cacheDirectory
+    : settings.cacheDirectory;
+
   const [cacheState, setCacheState] = useState<CacheState>({
     ...INITIAL_CACHE_STATE,
-    directory: settings.cacheDirectory,
+    directory: sanitizedCacheDir,
     maxCapacityGb: settings.maxCacheSizeGb,
     cleanupPolicy: settings.cleanupPolicy,
     autoCleanup: settings.autoCleanup,
@@ -222,8 +226,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           kind: 'drive',
         });
         pushToast(
-          `Mounted ${updated.name} (${updated.letter})`,
-          'Demo mode only — no Windows drive letter was created.',
+          `Mounted ${updated.name} (${updated.letter}) — DEMO`,
+          'Simulated only — no Windows drive letter was created.',
           'success'
         );
       }, 320);
@@ -246,8 +250,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           kind: 'drive',
         });
         pushToast(
-          `Unmounted ${updated.name} (${updated.letter})`,
-          'Demo state updated locally.',
+          `Unmounted ${updated.name} (${updated.letter}) — DEMO`,
+          'Simulated drive state updated locally.',
           'info'
         );
       }, 260);
@@ -294,7 +298,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         provider,
         kind: 'sync',
       });
-      pushToast(`Created "${created.name}"`, `Added to ${getProviderLabel(provider)} demo directory.`, 'success');
+      pushToast(
+        `Created "${created.name}" (demo)`,
+        `Added to ${getProviderLabel(provider)} local demo directory only.`,
+        'success'
+      );
     },
     [accounts, appendActivity, pushToast]
   );
@@ -316,7 +324,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           };
         })
       );
-      pushToast('Item renamed', `Updated to "${newName.trim()}" in demo view.`, 'success');
+      pushToast('Item renamed (demo)', `Updated to "${newName.trim()}" in demo state only.`, 'success');
     },
     [pushToast]
   );
@@ -344,7 +352,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         kind: 'sync',
       });
       pushToast(
-        `Deleted ${itemIds.length} ${itemIds.length === 1 ? 'item' : 'items'}`,
+        `Deleted ${itemIds.length} ${itemIds.length === 1 ? 'item' : 'items'} (demo)`,
         'Removed from demo file browser only.',
         'info'
       );
@@ -358,7 +366,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setTransfers((prev) =>
         prev.map((t) => (t.id === id ? { ...t, status: 'paused', speedBytesPerSec: 0, etaSeconds: null } : t))
       );
-      pushToast('Transfer paused', 'Demo queue item suspended.', 'info');
+      pushToast('Transfer paused (demo)', 'Simulated queue item suspended locally.', 'info');
     },
     [pushToast]
   );
@@ -380,7 +388,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           };
         })
       );
-      pushToast('Transfer resumed', 'Simulated progress resumed.', 'success');
+      pushToast('Transfer resumed (demo)', 'Simulated progress resumed locally.', 'success');
     },
     [pushToast]
   );
@@ -391,7 +399,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setTransfers((prev) =>
         prev.map((t) => (t.id === id ? { ...t, status: 'cancelled', speedBytesPerSec: 0, etaSeconds: null } : t))
       );
-      pushToast('Transfer cancelled', 'Removed from active queue in demo mode.', 'warning');
+      pushToast('Transfer cancelled (demo)', 'Removed from simulated queue only.', 'warning');
     },
     [pushToast]
   );
@@ -415,7 +423,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           };
         })
       );
-      pushToast('Retrying transfer', 'Restarted simulated transfer chunk.', 'info');
+      pushToast('Retrying transfer (demo)', 'Restarted simulated transfer locally.', 'info');
     },
     [pushToast]
   );
@@ -423,7 +431,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const clearCompletedTransfers = useCallback(async () => {
     await mockTransferService.clearCompleted();
     setTransfers((prev) => prev.filter((t) => t.status !== 'completed'));
-    pushToast('Completed transfers cleared', 'Queue history pruned locally.', 'info');
+    pushToast('Completed transfers cleared (demo)', 'Simulated queue history pruned locally.', 'info');
   }, [pushToast]);
 
   const updateCacheSettings = useCallback(

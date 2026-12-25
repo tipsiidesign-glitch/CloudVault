@@ -151,7 +151,7 @@ export const FileManager: React.FC = () => {
             File Manager
           </h1>
           <p className="mt-1 text-sm text-[var(--cv-text-muted)]">
-            Unified cloud file browser · All operations run on local demo data
+            Unified cloud file browser · Demo-only operations (no real files modified)
           </p>
         </div>
 
@@ -161,7 +161,7 @@ export const FileManager: React.FC = () => {
           icon={<FolderPlus className="w-3.5 h-3.5" />}
           onClick={() => setNewFolderOpen(true)}
         >
-          New folder
+          New folder (demo)
         </Button>
       </div>
 

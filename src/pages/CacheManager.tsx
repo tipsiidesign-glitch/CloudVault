@@ -33,7 +33,7 @@ export const CacheManager: React.FC = () => {
           icon={<Trash2 className="w-3.5 h-3.5" />}
           onClick={() => setConfirmOpen(true)}
         >
-          Clear safe cache ({formatBytes(safeClearableBytes)})
+          Clear safe cache · Demo ({formatBytes(safeClearableBytes)})
         </Button>
       </div>
 

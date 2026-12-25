@@ -75,9 +75,9 @@ export const CacheSettingsPanel: React.FC<CacheSettingsPanelProps> = ({
       {/* Auto cleanup */}
       <div className="p-5 flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold text-[var(--cv-text)]">Automatic cleanup</p>
+          <p className="text-sm font-semibold text-[var(--cv-text)]">Automatic cleanup (demo preference)</p>
           <p className="text-xs text-[var(--cv-text-muted)] mt-0.5">
-            Automatically evict safe read cache entries when disk usage crosses the configured cap.
+            Simulated policy for evicting safe read cache entries when disk usage crosses the configured cap.
           </p>
         </div>
         <Toggle
@@ -90,7 +90,7 @@ export const CacheSettingsPanel: React.FC<CacheSettingsPanelProps> = ({
       {/* Cleanup policy */}
       <div className="p-5 space-y-3">
         <div>
-          <p className="text-sm font-semibold text-[var(--cv-text)]">Cleanup policy</p>
+          <p className="text-sm font-semibold text-[var(--cv-text)]">Cleanup policy (demo)</p>
           <p className="text-xs text-[var(--cv-text-muted)] mt-0.5">
             Choose how CloudVault selects local read-cache files for eviction.
           </p>

@@ -33,12 +33,12 @@ export const DriveCard: React.FC<DriveCardProps> = ({
 
   const statusText =
     drive.mountStatus === 'mounted'
-      ? 'Mounted (demo)'
+      ? 'Mounted · DEMO'
       : drive.mountStatus === 'mounting'
-        ? 'Mounting...'
+        ? 'Mounting (demo)...'
         : drive.mountStatus === 'unmounting'
-          ? 'Unmounting...'
-          : 'Unmounted';
+          ? 'Unmounting (demo)...'
+          : 'Unmounted · DEMO';
 
   return (
     <div className="rounded-lg border border-[var(--cv-border)] bg-[var(--cv-surface)] p-5 flex flex-col gap-4">
@@ -114,7 +114,7 @@ export const DriveCard: React.FC<DriveCardProps> = ({
       <div className="flex items-center justify-between gap-2 pt-3 border-t border-[var(--cv-border)]">
         <div className="flex items-center gap-1.5 text-xs text-[var(--cv-text-muted)]">
           <ProviderLogo provider={drive.provider} size={14} />
-          <span>WinFsp target (Phase 2)</span>
+          <span>Demo simulation · WinFsp target (Phase 2)</span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Button

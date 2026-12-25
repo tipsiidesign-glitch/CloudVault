@@ -168,7 +168,7 @@ export const Settings: React.FC = () => {
       >
         <div className="px-4 py-3.5 space-y-1.5">
           <label htmlFor="cache-dir" className="text-sm font-medium text-[var(--cv-text)] block">
-            Cache directory
+            Cache directory (demo path)
           </label>
           <input
             id="cache-dir"

@@ -23,7 +23,7 @@ export const CacheBreakdownCard: React.FC<CacheBreakdownCardProps> = ({ cacheSta
     <div className="rounded-lg border border-[var(--cv-border)] bg-[var(--cv-surface)] p-5 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold text-[var(--cv-text)]">Local cache allocation</h2>
+          <h2 className="text-sm font-semibold text-[var(--cv-text)]">Local cache allocation (demo)</h2>
           <p className="text-xs text-[var(--cv-text-muted)] font-mono mt-0.5 break-all">
             {cacheState.directory}
           </p>

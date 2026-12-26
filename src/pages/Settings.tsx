@@ -8,6 +8,7 @@ import { SettingsSection } from '../components/settings/SettingsSection';
 import { Toggle } from '../components/ui/Toggle';
 import { Button } from '../components/ui/Button';
 import { ProviderLogo } from '../components/ui/ProviderLogo';
+import { NativeSystemInfo } from '../components/settings/NativeSystemInfo';
 
 export const Settings: React.FC = () => {
   const { settings, updateSettings, resetSettings, accounts, setActivePage } = useApp();
@@ -253,7 +254,7 @@ export const Settings: React.FC = () => {
       {/* About */}
       <SettingsSection
         title="About"
-        description="Application build details and planned Windows native roadmap."
+        description="Application build details and Windows native runtime information."
       >
         <div className="px-4 py-3.5 flex items-center justify-between text-xs">
           <span className="text-[var(--cv-text-muted)]">CloudVault version</span>
@@ -261,10 +262,11 @@ export const Settings: React.FC = () => {
         </div>
         <div className="px-4 py-3.5 flex items-center justify-between text-xs">
           <span className="text-[var(--cv-text-muted)]">Phase</span>
-          <span className="text-[var(--cv-text)]">Phase 1 · Frontend prototype (mock services)</span>
+          <span className="text-[var(--cv-text)]">Phase 2.1 · Native desktop foundation</span>
         </div>
+        <NativeSystemInfo />
         <div className="px-4 py-3.5 space-y-1 text-xs">
-          <p className="text-[var(--cv-text-muted)]">Planned native stack (Phase 2)</p>
+          <p className="text-[var(--cv-text-muted)]">Planned native integrations (later phases)</p>
           <p className="text-[var(--cv-text-secondary)] leading-relaxed">
             Tauri desktop shell · Rust command bridge · rclone cloud remotes · WinFsp virtual Windows drives · OAuth 2.0 PKCE for Google Drive, OneDrive, and Dropbox.
           </p>

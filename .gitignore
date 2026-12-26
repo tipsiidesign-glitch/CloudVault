@@ -1,6 +1,10 @@
 node_modules/
 build/
 dist/
+target/
+.npm-cache/
+.cargo-home/
+src-tauri/gen/
 coverage/
 .DS_Store
 *.log

@@ -60,9 +60,11 @@ export const TopBar: React.FC = () => {
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <span className="hidden md:inline text-xs text-amber-600 dark:text-amber-400 mr-2 whitespace-nowrap shrink-0">
-          Demo data · Phase 1 preview
-        </span>
+        {activePage !== 'drives' && (
+          <span className="hidden md:inline text-xs text-amber-600 dark:text-amber-400 mr-2 whitespace-nowrap shrink-0">
+            Demo data · Phase 1 preview
+          </span>
+        )}
         <button
           type="button"
           onClick={toggleTheme}
@@ -72,14 +74,16 @@ export const TopBar: React.FC = () => {
         >
           {settings.theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<RefreshCw className="w-3.5 h-3.5" />}
-          onClick={() => refreshDemoSync()}
-        >
-          Refresh (demo)
-        </Button>
+        {activePage !== 'drives' && (
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={<RefreshCw className="w-3.5 h-3.5" />}
+            onClick={() => refreshDemoSync()}
+          >
+            Refresh (demo)
+          </Button>
+        )}
       </div>
     </header>
   );

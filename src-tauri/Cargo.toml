@@ -11,7 +11,16 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
+winfsp = { version = "0.13.3", default-features = false, features = ["delayload"] }
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 tauri = { version = "2", features = [] }
+winfsp = { version = "0.13.3", default-features = false, features = ["delayload"] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+] }
+winfsp-sys = { version = "0.12.2" }

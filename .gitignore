@@ -3,8 +3,10 @@ build/
 dist/
 target/
 .npm-cache/
+.tools/
 .cargo-home/
 src-tauri/gen/
+data/virtual-drive/
 coverage/
 .DS_Store
 *.log

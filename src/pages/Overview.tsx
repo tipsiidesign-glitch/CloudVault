@@ -12,7 +12,6 @@ import { ActivityFeed } from '../components/dashboard/ActivityFeed';
 export const Overview: React.FC = () => {
   const {
     accounts,
-    drives,
     files,
     transfers,
     activity,
@@ -23,8 +22,6 @@ export const Overview: React.FC = () => {
   } = useApp();
 
   const primaryAccounts = accounts.filter((a) => a.isPrimary);
-  const mountedCount = drives.filter((d) => d.mountStatus === 'mounted').length;
-  const activeTransfers = transfers.filter((t) => t.status === 'active').length;
 
   return (
     <div className="space-y-6">
@@ -34,9 +31,8 @@ export const Overview: React.FC = () => {
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--cv-text)]">
             Welcome back
           </h1>
-          <p className="text-sm text-[var(--cv-text-muted)] tabular-nums">
-            {mountedCount} of {drives.length} virtual drives mounted (DEMO) · {activeTransfers} active{' '}
-            {activeTransfers === 1 ? 'transfer' : 'transfers'} (demo) · Local demo data
+          <p className="text-sm text-[var(--cv-text-muted)]">
+            Virtual drive mount status is available on My Cloud Drives. Overview transfer metrics are sample data.
           </p>
         </div>
 

@@ -47,11 +47,9 @@ export const Sidebar: React.FC = () => {
     mobileMenuOpen,
     setMobileMenuOpen,
     transfers,
-    drives,
   } = useApp();
 
   const activeTransferCount = transfers.filter((t) => t.status === 'active').length;
-  const mountedDriveCount = drives.filter((d) => d.mountStatus === 'mounted').length;
 
   const handleSelect = (page: PageId) => {
     setActivePage(page);
@@ -93,11 +91,6 @@ export const Sidebar: React.FC = () => {
             {!sidebarCollapsed && item.id === 'transfers' && activeTransferCount > 0 && (
               <span className="ml-auto font-mono text-[11px] tabular-nums text-[var(--cv-text-muted)]">
                 {activeTransferCount}
-              </span>
-            )}
-            {!sidebarCollapsed && item.id === 'drives' && (
-              <span className="ml-auto font-mono text-[11px] tabular-nums text-[var(--cv-text-muted)]">
-                {mountedDriveCount}/{drives.length}
               </span>
             )}
           </button>
